@@ -32,6 +32,10 @@ export const FAQ = [
     a: 'Instagram, Facebook Pages, LinkedIn, X (Twitter), Threads, Pinterest, Google Business Profile, Bluesky, Mastodon, Telegram, Discord, Slack and your WordPress, Ghost or Shopify blog, plus email to your own contacts. Instagram, Facebook, LinkedIn, X, Threads, Pinterest and Google Business Profile connect with one click through their official sign-in. YouTube and TikTok posts are prepared for you to post by hand. WhatsApp campaigns go out through the WhatsApp tool you already use, only to people who agreed to hear from you.',
   },
   {
+    q: 'Can the API, MCP access or the autopilot post to YouTube?',
+    a: 'No. YouTube is left out of AdMobot\'s API keys, MCP server and outside AI agents: none of them can upload to YouTube, approve a YouTube post or read YouTube data. If you connect YouTube, a video is uploaded only after you approve that exact post yourself in the AdMobot app, even on full autopilot. See the YouTube section of our privacy policy.',
+  },
+  {
     q: 'Which languages can it write in?',
     a: 'Forty-eight, including English, Hinglish, Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Punjabi, Odia and Urdu, plus Spanish, Portuguese, French, German, Arabic, Japanese, Korean, Chinese and many more. You can set a different language per channel. Text drawn on images uses the right script, and Arabic, Hebrew, Urdu and Persian emails and pages are laid out right to left. For the smaller languages AdMobot holds posts for your approval so a native speaker can check the first ones. It also knows the dates of Indian festivals and shopping events such as Navratri, Diwali and Holi, and plans posts ahead of them.',
   },
