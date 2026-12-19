@@ -124,7 +124,7 @@ export const PLANS: Plan[] = [
       'Meta + Google ads up to ₹5,00,000 ad budget a month per brand',
       'Everything in Growth, with 30,000 emails a month',
       'White-label client approval page and report PDFs',
-      'X post metrics, API keys and MCP access',
+      'X post metrics, API keys and MCP access (never YouTube)',
       'App Store and Google Play rank tracker: 2,000 keyword markets, 40 apps per brand',
       '10 team members',
       'Priority support',
