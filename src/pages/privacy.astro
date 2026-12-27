@@ -3,7 +3,7 @@ import Legal from '../layouts/Legal.astro';
 import { SITE, url } from '../lib/site';
 ---
 
-<Legal title="Privacy policy" description="How AdMobot collects, uses and protects your data." updated="12 October 2026">
+<Legal title="Privacy policy" description="How AdMobot collects, uses and protects your data." updated="28 December 2026">
   <p>
     This policy explains what information {SITE.legalName} ("AdMobot", "we"), the business that builds and runs AdMobot, collects when you use our website and the AdMobot app, why we collect it, and the choices you have. We follow India's Digital Personal Data Protection Act, 2023.
   </p>
@@ -17,6 +17,7 @@ import { SITE, url } from '../lib/site';
     <li><strong>Store catalogue:</strong> if you connect a Shopify store, the public product names, prices, images and availability.</li>
     <li><strong>Early-access requests:</strong> the email address you enter, the page you signed up from and campaign tags in the link you followed.</li>
     <li><strong>Billing:</strong> when paid plans start, payments are handled by Cashfree Payments (rupee payments in India) and Razorpay (international card payments in US dollars), or by bank transfer. We receive the status of your payment, not your full card or UPI details.</li>
+    <li><strong>Ad measurement (only if you allow it):</strong> the pages you view on our website and whether you asked for early access, sent to Meta. See <a href="#cookies">Cookies</a>.</li>
     <li><strong>Technical data:</strong> basic server logs (IP address, browser, time of request) kept for security and troubleshooting.</li>
   </ul>
 
@@ -44,6 +45,7 @@ import { SITE, url } from '../lib/site';
     <li>Meta, LinkedIn, X and the other channels you connect — to publish your posts and read their metrics</li>
     <li>Cashfree Payments and Razorpay — payments</li>
   </ul>
+  <p>If you allow ad cookies on our website, Meta also receives the website data described under <a href="#cookies">Cookies</a> and uses it under its own privacy policy, not only on our instructions.</p>
 
   <h2>Data from Meta, Threads, LinkedIn, X and Pinterest</h2>
   <p>
@@ -88,9 +90,15 @@ import { SITE, url } from '../lib/site';
     You can access, correct or delete your data, withdraw consent and nominate someone to exercise your rights. Most of this you can do in the app; for anything else, email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. See also <a href={url('/data-deletion')}>how to delete your data</a>.
   </p>
 
-  <h2>Cookies</h2>
+  <h2 id="cookies" class="scroll-mt-24">Cookies</h2>
   <p>
-    The website uses no advertising cookies. It uses Google Analytics to count visits and see which pages people find useful; Google Analytics sets its own cookies (named <code>_ga</code>) and receives your IP address, browser and the pages you view. We don't use it for advertising or to identify you. You can block it with your browser's privacy settings or the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out add-on</a>. The app uses essential storage to keep you signed in and no analytics.
+    The website uses Google Analytics to count visits and see which pages people find useful; Google Analytics sets its own cookies (named <code>_ga</code>) and receives your IP address, browser and the pages you view. We don't use it for advertising or to identify you. You can block it with your browser's privacy settings or the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out add-on</a>. The app uses essential storage to keep you signed in and no analytics.
+  </p>
+  <p>
+    <strong>Meta ad cookies, only if you press Allow.</strong> We ask before using the Meta Pixel, and nothing is loaded from Meta until you agree. If you do, Meta sets cookies (named <code>_fbp</code> and <code>_fbc</code>) and receives your IP address, browser details, the pages you view on this website and the fact that you asked for early access. We use this to see which Facebook and Instagram ads work and to show our ads to people likely to be interested; Meta may also use it to personalise ads, as its <a href="https://www.facebook.com/privacy/policy/" rel="noopener">Privacy Policy</a> explains. We do not send Meta your email address or anything from your AdMobot account through the pixel. The pixel is on this website only, not in the AdMobot app.
+  </p>
+  <p>
+    You can change your answer at any time with <strong>Ad cookie choices</strong> at the bottom of every page. Saying no stops the pixel and deletes its cookies from this website; for data Meta already has, use your Facebook or Instagram ad settings.
   </p>
 
   <h2>Security</h2>

@@ -72,6 +72,8 @@ const { source = 'site', dark = false } = Astro.props;
         if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Request failed');
         form.innerHTML = `<div class="rounded-2xl px-5 py-4 text-[15px] font-medium ${form.closest('[data-dark]') ? 'bg-white/10 text-white' : 'bg-emerald-50 text-emerald-800'}">You're on the list. We'll email ${email.replace(/</g, '')} when your invite is ready.</div>`;
         (window as any).gtag?.('event', 'generate_lead', { source: form.dataset.source });
+        // Only exists if the visitor allowed ad cookies. No email or other details are sent.
+        (window as any).fbq?.('track', 'Lead');
       } catch (err: any) {
         msg.textContent = err?.message && !/fetch/i.test(err.message) ? err.message : "Couldn't reach us just now. Please try again in a minute.";
         msg.style.color = '#e11d48';
