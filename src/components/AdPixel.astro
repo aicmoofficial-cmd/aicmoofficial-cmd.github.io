@@ -1,0 +1,91 @@
+---
+import { SITE, url } from '../lib/site';
+---
+
+{/* Meta Pixel, asked first: nothing is loaded from Meta until the visitor presses Allow. */}
+<div
+  id="ad-consent"
+  data-pixel={SITE.metaPixel}
+  role="region"
+  aria-label="Ad cookies"
+  hidden
+  class="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-[460px] rounded-[22px] bg-white p-5 shadow-[0_18px_50px_-18px_rgb(12_11_20/0.4)] ring-1 ring-line sm:left-auto sm:right-5 sm:mx-0"
+>
+  <p class="text-[15px] font-semibold text-ink">Can we use Meta ad cookies?</p>
+  <p class="mt-1.5 text-[13.5px] leading-relaxed text-ink-soft">
+    They tell us which Facebook and Instagram ads bring people here, and Meta may use them to show you ads. The site works the same either way.{' '}
+    <a href={url('/privacy#cookies')} class="underline underline-offset-2">Privacy policy</a>
+  </p>
+  <div class="mt-4 grid grid-cols-2 gap-2">
+    <button type="button" data-ads="no" class="h-11 rounded-full bg-white text-[14.5px] font-semibold text-ink ring-1 ring-ink">No thanks</button>
+    <button type="button" data-ads="yes" class="h-11 rounded-full bg-white text-[14.5px] font-semibold text-ink ring-1 ring-ink">Allow</button>
+  </div>
+</div>
+
+<script>
+  const KEY = 'admobot_ad_cookies';
+  const box = document.getElementById('ad-consent')!;
+  const pixel = box.dataset.pixel!;
+  const w = window as any;
+
+  const read = () => {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  };
+
+  function load() {
+    if (w.fbq) {
+      w.fbq('consent', 'grant');
+      return;
+    }
+    const n: any = (w.fbq = function (...args: unknown[]) {
+      n.callMethod ? n.callMethod(...args) : n.queue.push(args);
+    });
+    w._fbq = n;
+    n.push = n;
+    n.loaded = true;
+    n.version = '2.0';
+    n.queue = [];
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.append(s);
+    // Only the events we send ourselves: no automatic button or form tracking.
+    n('set', 'autoConfig', false, pixel);
+    n('init', pixel);
+    n('track', 'PageView');
+  }
+
+  function stop() {
+    w.fbq?.('consent', 'revoke');
+    const host = location.hostname.replace(/^www\./, '');
+    for (const name of ['_fbp', '_fbc']) {
+      for (const domain of ['', `; domain=.${host}`]) document.cookie = `${name}=; max-age=0; path=/${domain}`;
+    }
+  }
+
+  const choice = read();
+  if (choice === 'yes') load();
+  // A browser that already says "don't share my data" (Global Privacy Control) isn't asked.
+  else if (choice !== 'no' && !(navigator as any).globalPrivacyControl) box.hidden = false;
+
+  box.querySelectorAll<HTMLButtonElement>('[data-ads]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const yes = b.dataset.ads === 'yes';
+      try {
+        localStorage.setItem(KEY, yes ? 'yes' : 'no');
+      } catch {}
+      box.hidden = true;
+      yes ? load() : stop();
+    }),
+  );
+  document.querySelectorAll('[data-ad-choices]').forEach((b) =>
+    b.addEventListener('click', () => {
+      box.hidden = false;
+      box.querySelector<HTMLButtonElement>('button')?.focus();
+    }),
+  );
+</script>

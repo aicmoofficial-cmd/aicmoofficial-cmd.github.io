@@ -65,6 +65,13 @@ const year = new Date().getFullYear();
                 </a>
               </li>
             ))}
+            {c.title === 'Company' && SITE.metaPixel && (
+              <li>
+                <button type="button" data-ad-choices class="cursor-pointer text-[14px] text-ink-mute transition-colors hover:text-ink">
+                  Ad cookie choices
+                </button>
+              </li>
+            )}
           </ul>
         </div>
       ))

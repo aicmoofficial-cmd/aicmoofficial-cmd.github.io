@@ -32,6 +32,8 @@ export const SITE = {
   udyam: 'UDYAM-TS-31-0060745',
   /** Optional Google Analytics 4 measurement ID (G-XXXX). Empty = no analytics script. */
   ga4: 'G-B64K05QE45',
+  /** Meta Pixel ID (public). Loads only after the visitor allows ad cookies (AdPixel.astro). Empty = no pixel, no question. */
+  metaPixel: '1867354971186621',
   /** IndexNow key (public by design): Bing, Yandex and others re-crawl changed pages on deploy. File: public/<key>.txt */
   indexNowKey: 'b5d71dd307cf9d82adaf7cb604ccdd10',
 };
